@@ -1,0 +1,91 @@
+-- SQL Basics - Sales Analysis
+-- Total: 20 Queries
+
+-- 1. Display all sales records
+SELECT * FROM Sales;
+
+-- 2. Display customer names
+SELECT Customer FROM Sales;
+
+-- 3. Find sales above 25000
+SELECT * FROM Sales
+WHERE Amount > 25000;
+
+-- 4. Find Laptop sales
+SELECT * FROM Sales
+WHERE Product = 'Laptop';
+
+-- 5. Find South region sales
+SELECT * FROM Sales
+WHERE Region = 'South';
+
+-- 6. Sort sales from highest to lowest
+SELECT * FROM Sales
+ORDER BY Amount DESC;
+
+-- 7. Sort sales from lowest to highest
+SELECT * FROM Sales
+ORDER BY Amount ASC;
+
+-- 8. Sort customers alphabetically
+SELECT * FROM Sales
+ORDER BY Customer ASC;
+
+-- 9. Calculate total sales
+SELECT SUM(Amount) AS Total_Sales
+FROM Sales;
+
+-- 10. Calculate average sales
+SELECT AVG(Amount) AS Average_Sales
+FROM Sales;
+
+-- 11. Count total orders
+SELECT COUNT(*) AS Total_Orders
+FROM Sales;
+
+-- 12. Find highest sale
+SELECT MAX(Amount) AS Highest_Sale
+FROM Sales;
+
+-- 13. Find lowest sale
+SELECT MIN(Amount) AS Lowest_Sale
+FROM Sales;
+
+-- 14. Calculate region-wise total sales
+SELECT Region, SUM(Amount) AS Total_Sales
+FROM Sales
+GROUP BY Region;
+
+-- 15. Calculate product-wise total sales
+SELECT Product, SUM(Amount) AS Total_Sales
+FROM Sales
+GROUP BY Product;
+
+-- 16. Count orders in each region
+SELECT Region, COUNT(*) AS Total_Orders
+FROM Sales
+GROUP BY Region;
+
+-- 17. Find regions with total sales above 50000
+SELECT Region, SUM(Amount) AS Total_Sales
+FROM Sales
+GROUP BY Region
+HAVING SUM(Amount) > 50000;
+
+-- 18. Find products with more than 2 orders
+SELECT Product, COUNT(*) AS Total_Orders
+FROM Sales
+GROUP BY Product
+HAVING COUNT(*) > 2;
+
+-- 19. Find Laptop sales above 50000
+SELECT * FROM Sales
+WHERE Product = 'Laptop'
+AND Amount > 50000
+ORDER BY Amount DESC;
+
+-- 20. Find regions with average sales above 20000
+SELECT Region, AVG(Amount) AS Average_Sales
+FROM Sales
+GROUP BY Region
+HAVING AVG(Amount) > 20000;
